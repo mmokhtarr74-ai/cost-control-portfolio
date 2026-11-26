@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Mokhtar Cost Control Portfolio</title>
+<meta name="description" content="Cost control portfolio of Mohamed Mokhtar, Lead Cost Control Engineer: interactive demo system, walkthrough video and sample Excel files (fictional data).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: navy masthead, tab bar, then a scanning workspace of tiles, chart and tables */
+  --navy: #1f3a5f;
+  --gold: #b8892d;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --ink: #1d2733;
+  --muted: #5d6b7a;
+  --line: #dde3ea;
+  --good: #2e7d4f;
+  --warn: #b7791f;
+  --bad: #b23a3a;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --body: "Lato", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy: #9db8dc; --gold: #d9ad55; --bg: #0f151d; --card: #17202b; --ink: #e6ebf1;
+    --muted: #9aa8b7; --line: #2a3644; --good: #5cbf85; --warn: #e0a84a; --bad: #e07070; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --navy: #9db8dc; --gold: #d9ad55; --bg: #0f151d; --card: #17202b; --ink: #e6ebf1;
+  --muted: #9aa8b7; --line: #2a3644; --good: #5cbf85; --warn: #e0a84a; --bad: #e07070; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header.mast { background: #1f3a5f; color: #fff; padding: 28px 0 0; }
+.mast h1 { font-family: var(--display); font-weight: 600; font-size: 30px; margin: 0; letter-spacing: .5px; text-wrap: balance; }
+.mast .role { color: #e2bd6c; font-weight: 700; margin-top: 2px; }
+.mast .meta { color: #c9d4e2; font-size: 14px; margin-top: 6px; }
+.mast .meta a { color: #fff; }
+.notice { margin-top: 16px; background: rgba(255,255,255,.08); border-left: 3px solid #e2bd6c; padding: 9px 12px; font-size: 13.5px; color: #e6edf5; max-width: 760px; }
+nav.tabs { display: flex; gap: 4px; margin-top: 20px; flex-wrap: wrap; }
+nav.tabs a { color: #c9d4e2; text-decoration: none; padding: 10px 16px; border-radius: 6px 6px 0 0; font-weight: 700; font-size: 14px; }
+nav.tabs a:hover { color: #fff; }
+nav.tabs a.ext { color:#e2bd6c; }
+nav.tabs a.on { background: var(--bg); color: var(--navy); }
+nav.tabs a:focus-visible, button:focus-visible, select:focus-visible, a.dl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+main { padding: 22px 0 48px; }
+.view { display: none; }
+.view.on { display: block; }
+h2 { font-family: var(--display); font-weight: 600; color: var(--navy); font-size: 21px; margin: 0 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.tile .k { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); font-weight: 700; }
+.tile .v { font-family: var(--display); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.tile .d { font-size: 12.5px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 18px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.card h3 { margin: 0 0 2px; font-size: 15.5px; color: var(--ink); }
+.card .cap { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+svg text { fill: var(--muted); font-family: var(--body); font-size: 11px; }
+.legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); border-bottom: 2px solid var(--line); padding: 7px 8px; white-space: nowrap; }
+td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+td.n, th.n { text-align: right; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.p-good { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); }
+.p-warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.p-bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+.bar { height: 7px; background: var(--line); border-radius: 4px; min-width: 80px; overflow: hidden; }
+.bar b { display: block; height: 100%; background: var(--navy); }
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; font-size: 13.5px; }
+select, button { font: inherit; font-size: 13.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button.copy { border-color: var(--navy); color: var(--navy); font-weight: 700; }
+button.copy:hover { background: color-mix(in srgb, var(--navy) 10%, transparent); }
+.samples { display: grid; gap: 16px; }
+.sample-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.tag { font-size: 11.5px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .6px; }
+.foot { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+.about ul { margin: 6px 0 0; padding-left: 18px; }
+.about li { margin-bottom: 4px; }
+.dlbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
+a.dl { background: var(--navy); color: var(--bg); border: 0; font-weight: 700; padding: 9px 16px; border-radius: 6px; text-decoration: none; display:inline-block; }
+a.dl:hover { opacity: .9; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--navy); color: var(--bg); padding: 8px 14px; border-radius: 6px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <h1>Mohamed Mokhtar</h1>
+    <div class="role">Lead Cost Control Engineer · PMP® · PMI-PMOCP™ · SCE Accredited</div>
+    <div class="meta">Al Khobar, Saudi Arabia · m.mokhtarr74@gmail.com · +966 50 079 3422 · <a href="https://www.linkedin.com/in/mohamedmokhtarr">linkedin.com/in/mohamedmokhtarr</a></div>
+    <div class="notice">Sample work only. Every project name, value and record on this page belongs to a fictional demo project, built to show my methods while protecting employer and client confidentiality.</div>
+    <nav class="tabs" aria-label="Portfolio sections">
+      <a href="#video" data-v="video">Demo Video</a>
+      <a href="#system" data-v="system">Cost Control System</a>
+      <a href="#samples" data-v="samples">Sample Work Files</a>
+      <a href="#about" data-v="about">How I Work</a>
+      <a href="demo.mp4" class="ext" style="margin-left:auto" download>Download video</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-video">
+    <h2>Demo Video</h2>
+    <p class="sub">An 84-second walkthrough of the cost control system and sample work files on this page.</p>
+    <div class="card">
+      <video id="vid" controls playsinline preload="metadata" style="width:100%;border-radius:6px;background:#000;aspect-ratio:16/9" src="demo.mp4"></video>
+      <div class="dlbar"><span class="cap" style="margin:0">Want the files behind the demo? Download the sample Excel workbook with all registers and formulas.</span><a class="dl" href="Cost_Control_Sample_Files.xlsx" download>Download sample Excel files</a></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-system">
+    <h2>Cost Control System — Demo Project</h2>
+    <p class="sub">Coastal Marine Terminal Upgrade (fictional) · LSTK · Contract SAR 480.0M · Cut-off: Month 12 of 24</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Earned value S-curve</h3>
+        <div class="cap">Cumulative planned value, earned value and actual cost, SAR millions</div>
+        <svg id="scurve" viewBox="0 0 600 260" width="100%" role="img" aria-label="S-curve of planned value, earned value and actual cost over 12 months"></svg>
+        <div class="legend"><span><i style="background:var(--muted)"></i>Planned value (PV)</span><span><i style="background:var(--navy)"></i>Earned value (EV)</span><span><i style="background:var(--gold)"></i>Actual cost (AC)</span></div>
+      </div>
+      <div class="card">
+        <h3>CPI and SPI trend</h3>
+        <div class="cap">Monthly performance indices; 1.00 = on plan</div>
+        <svg id="idx" viewBox="0 0 400 260" width="100%" role="img" aria-label="Monthly CPI and SPI trend"></svg>
+        <div class="legend"><span><i style="background:var(--navy)"></i>CPI</span><span><i style="background:var(--gold)"></i>SPI</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="sample-head">
+        <div><h3>Budget vs actual by CSI division</h3><div class="cap">Committed = POs and subcontracts issued; EAC = actual + estimate to complete</div></div>
+        <div class="toolbar"><label for="flt">Show</label><select id="flt"><option value="all">All divisions</option><option value="over">Over budget only</option></select><button class="copy" data-copy="csi">Copy as CSV</button></div>
+      </div>
+      <div class="tbl"><table id="csi"></table></div>
+    </div>
+    <div class="card">
+      <div class="sample-head">
+        <div><h3>PO log and billing status</h3><div class="cap">Ordered vs billed per purchase order, checked against package budget</div></div>
+        <button class="copy" data-copy="po">Copy as CSV</button>
+      </div>
+      <div class="tbl"><table id="po"></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-samples">
+    <h2>Sample Work Files</h2>
+    <p class="sub">Shortened versions of the registers and checks I prepare every month. Download the full workbook, or use Copy as CSV on any table.</p>
+    <div class="dlbar" style="margin:0 0 16px"><span class="cap" style="margin:0">Cost_Control_Sample_Files.xlsx · 9 sheets with working formulas, S-curve chart and status flags</span><a class="dl" href="Cost_Control_Sample_Files.xlsx" download>Download sample Excel files</a></div>
+    <div class="samples" id="samples"></div>
+  </section>
+
+  <section class="view" id="v-about">
+    <h2>How I Work</h2>
+    <p class="sub">The monthly cost control cycle behind the samples on this page.</p>
+    <div class="about">
+      <div class="card"><h3>Set up</h3><ul>
+        <li>Budget and cost breakdown structure (CBS) mapped to CSI divisions and contract BOQ</li>
+        <li>Cost codes set up in Oracle ERP so every PO and GL line lands on a budget line</li>
+        <li>Reporting calendar, cut-off rules and approval matrix agreed with the PMT</li></ul></div>
+      <div class="card"><h3>Control</h3><ul>
+        <li>Material requisitions and POs approved only against BOQ, take-off and package budget</li>
+        <li>Subcontractor and vendor invoices verified line by line against contract rates and records</li>
+        <li>GL entries reconciled to POs; petty cash claims audited for code and document gaps</li></ul></div>
+      <div class="card"><h3>Report</h3><ul>
+        <li>Monthly cost report: budget, committed, actual, EAC and variance by division</li>
+        <li>Earned value: PV, EV, AC, CPI, SPI, EAC and VAC with written explanation of drivers</li>
+        <li>Power BI and Excel Power Query dashboards for management review</li></ul></div>
+      <div class="card"><h3>Act</h3><ul>
+        <li>Risk register and concern log reviewed monthly, with owners and dates</li>
+        <li>Recovery actions tracked to closure</li>
+        <li>Forecast updates fed back into cash flow and change order tracking</li></ul></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (n, d = 1) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sar = n => 'SAR ' + fmt(n) + 'M';
+const months = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+const PV = [4.2,10.5,19.8,31.6,45.2,60.9,78.4,97.1,116.8,137.0,157.5,178.2];
+const EV = [3.9,9.6,18.1,28.4,40.2,54.0,69.1,85.3,102.6,120.4,138.9,157.6];
+const AC = [4.0,10.1,19.2,30.0,42.6,57.1,72.4,89.0,106.5,124.4,143.0,161.8];
+const BAC = 452.0;
+const csi = [
+  ['01','General Requirements',38.5,36.2,19.8,37.9],
+  ['02','Existing Conditions & Demolition',14.2,13.9,10.1,14.6],
+  ['03','Concrete',96.4,88.0,41.7,99.8],
+  ['05','Metals',42.8,40.1,15.3,42.1],
+  ['26','Electrical',36.0,22.4,6.2,35.4],
+  ['31','Earthwork',22.6,21.8,12.4,23.0],
+  ['35','Waterway & Marine (Dredging)',148.3,140.6,48.9,156.9],
+  ['40','Process Interconnections',53.2,29.7,7.4,52.1],
+];
+const po = [
+  ['PO-24-0112','Ready-mix concrete C40','03',18.40,11.95],
+  ['PO-24-0131','Rebar Ø16–Ø32','03',9.80,9.10],
+  ['SC-24-0007','Dredging charter (TSHD)','35',96.50,44.20],
+  ['PO-24-0158','Steel piles Ø1200','05',22.30,13.40],
+  ['PO-24-0177','LV switchgear package','26',7.60,1.90],
+  ['SC-24-0011','Rock armour supply & place','35',31.20,4.70],
+  ['PO-24-0190','Site cabins & welfare','01',2.15,2.15],
+];
+const i = 11, cpi = EV[i]/AC[i], spi = EV[i]/PV[i], eac = BAC / cpi, vac = BAC - eac;
+const pill = (v, good, warn) => v >= good ? 'p-good' : v >= warn ? 'p-warn' : 'p-bad';
+$('#tiles').innerHTML = [
+  ['Budget at completion', sar(BAC), 'Internal cost budget'],
+  ['Actual cost to date', sar(AC[i]), fmt(AC[i]/BAC*100,1) + '% of budget'],
+  ['Earned value', sar(EV[i]), fmt(EV[i]/BAC*100,1) + '% complete'],
+  ['CPI', `<span class="pill ${pill(cpi,1,.95)}" style="font-size:20px">${fmt(cpi,2)}</span>`, 'EV ÷ AC'],
+  ['SPI', `<span class="pill ${pill(spi,1,.95)}" style="font-size:20px">${fmt(spi,2)}</span>`, 'EV ÷ PV'],
+  ['EAC (BAC ÷ CPI)', sar(eac), 'VAC ' + (vac<0?'−':'+') + fmt(Math.abs(vac)) + 'M'],
+].map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="d">${t[2]}</div></div>`).join('');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function line(svg, W, H, series, yMin, yMax, ticks, labelFmt) {
+  const L = 44, R = 12, T = 12, B = 26, w = W-L-R, h = H-T-B;
+  const x = k => L + k*(w/(months.length-1)), y = v => T + h - (v-yMin)/(yMax-yMin)*h;
+  let s = '';
+  ticks.forEach(t => { s += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${labelFmt(t)}</text>`; });
+  months.forEach((m,k) => { if (k%2===1 || k===0) s += `<text x="${x(k)}" y="${H-8}" text-anchor="middle">${m}</text>`; });
+  series.forEach(([data, color, width, dash]) => {
+    s += `<polyline fill="none" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="5 4"':''} points="${data.map((v,k)=>x(k)+','+y(v)).join(' ')}"/>`;
+    const k = data.length-1; s += `<circle cx="${x(k)}" cy="${y(data[k])}" r="3.5" fill="${color}"/>`;
+  });
+  svg.innerHTML = s;
+}
+function draw() {
+  line($('#scurve'), 600, 260, [[PV, css('--muted'), 2, true],[AC, css('--gold'), 2.5],[EV, css('--navy'), 2.5]], 0, 200, [0,50,100,150,200], t => t);
+  const cpiS = EV.map((v,k)=>v/AC[k]), spiS = EV.map((v,k)=>v/PV[k]);
+  line($('#idx'), 400, 260, [[months.map(()=>1), css('--line'), 1.5, true],[spiS, css('--gold'), 2.5],[cpiS, css('--navy'), 2.5]], 0.80, 1.05, [0.80,0.85,0.90,0.95,1.00,1.05], t => t.toFixed(2));
+}
+draw();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const tables = {};
+function renderCSI() {
+  const f = $('#flt').value;
+  const rows = csi.filter(r => f==='all' || r[5] > r[2]);
+  const head = ['CSI','Division','Budget','Committed','Actual','EAC','Variance','Status'];
+  const body = rows.map(r => { const v = r[2]-r[5], p = v/r[2]*100;
+    const st = p >= 0 ? ['Within budget','p-good'] : p > -3 ? ['Watch','p-warn'] : ['Over budget','p-bad'];
+    return { cells: [r[0], r[1], fmt(r[2]), fmt(r[3]), fmt(r[4]), fmt(r[5]), (v<0?'−':'+')+fmt(Math.abs(v)), st[0]], pill: st[1] }; });
+  tables.csi = [head, ...body.map(b => b.cells)];
+  $('#csi').innerHTML = `<tr>${head.map((h,k)=>`<th class="${k>=2&&k<=6?'n':''}">${h}${k>=2&&k<=6?' <small>(M)</small>':''}</th>`).join('')}</tr>` +
+    body.map(b => `<tr>${b.cells.map((c,k)=> k===7 ? `<td><span class="pill ${b.pill}">${c}</span></td>` : `<td class="${k>=2&&k<=6?'n':''}">${c}</td>`).join('')}</tr>`).join('');
+}
+$('#flt').addEventListener('change', renderCSI); renderCSI();
+(function renderPO() {
+  const head = ['PO / SC','Description','CSI','Ordered (SAR M)','Billed (SAR M)','Billed %'];
+  tables.po = [head, ...po.map(r => [r[0], r[1], r[2], fmt(r[3],2), fmt(r[4],2), fmt(r[4]/r[3]*100,0)+'%'])];
+  $('#po').innerHTML = `<tr>${head.map((h,k)=>`<th class="${k>=3&&k<=4?'n':''}">${h}</th>`).join('')}</tr>` +
+    po.map(r => { const pc = r[4]/r[3]*100; return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${fmt(r[3],2)}</td><td class="n">${fmt(r[4],2)}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><b style="width:${pc}%"></b></div><span style="min-width:36px;text-align:right">${fmt(pc,0)}%</span></div></td></tr>`; }).join('');
+})();
+const samples = [
+  { id:'inv', tag:'Commercial review', title:'Subcontract invoice verification log', cap:'Dredging charter invoices checked against charter-party rates, daily logs and idle-time records',
+    head:['Invoice','Period','Claimed (SAR K)','Verified (SAR K)','Deducted (SAR K)','Finding'],
+    rows:[['INV-01','Month 1','3,420','3,420','0','Agreed'],['INV-02','Month 2','4,180','3,965','215','Weather standby billed at full hire rate'],['INV-03','Month 3','4,050','4,050','0','Agreed'],['INV-04','Month 4','4,610','4,322','288','Demurrage hours exceed daily log total'],['INV-05','Month 5','3,980','3,912','68','Fuel surcharge outside contract formula']],
+    num:[2,3,4], status:5 },
+  { id:'risk', tag:'Risk management', title:'Risk register (extract)', cap:'Scored on 1–5 probability and impact; reviewed monthly with owners',
+    head:['ID','Risk','P','I','Score','Owner','Mitigation'],
+    rows:[['R-01','Dredging production below plan in hard material','4','5','20','Marine Manager','Second dredger option priced; daily production tracking'],['R-02','Late steel pile delivery','3','4','12','Procurement','Expedite with vendor; partial shipments agreed'],['R-03','Rate escalation on ready-mix concrete','3','3','9','Commercial','Fixed-price PO for remaining volume'],['R-04','Client design changes to topsides','2','4','8','Engineering','Change order log; early notice to client'],['R-05','Weather downtime above allowance','3','2','6','Planning','Float in marine schedule; standby rates capped']],
+    num:[2,3,4], score:4 },
+  { id:'gl', tag:'Reconciliation', title:'GL-to-PO reconciliation', cap:'General ledger lines matched to purchase orders and cost codes',
+    head:['GL ref','Vendor','Amount (SAR)','PO','Cost code','Status'],
+    rows:[['GL-40211','Gulf Concrete Co.','412,500','PO-24-0112','03-310','Matched'],['GL-40218','Al Noor Steel','288,900','PO-24-0131','03-210','Matched'],['GL-40225','Coastal Marine Svcs','1,950,000','SC-24-0007','35-420','Matched'],['GL-40231','Desert Power Trading','64,300','—','26-240','Missing PO'],['GL-40236','Delta Welfare Units','18,750','PO-24-0190','05-120','Code mismatch (PO on 01-500)']],
+    num:[2], status:5 },
+  { id:'pc', tag:'Audit', title:'Petty cash claim audit', cap:'Each claim checked for receipts, approval and correct cost code',
+    head:['Claim','Description','Amount (SAR)','Receipts','Approval','Result'],
+    rows:[['PC-454','Site consumables','2,340','Yes','Yes','Accepted'],['PC-455','Vehicle fuel','1,180','Yes','Yes','Accepted'],['PC-456','Survey equipment hire','4,900','No','Yes','Rejected: no receipt'],['PC-457','Office supplies','760','Yes','No','On hold: approval missing'],['PC-458','Safety PPE','3,215','Yes','Yes','Accepted']],
+    num:[2], status:5 },
+  { id:'mr', tag:'Procurement control', title:'Material requisition check vs BOQ', cap:'Requested quantity checked against BOQ, take-off and quantity already ordered',
+    head:['MR','Item','BOQ qty','Ordered to date','Requested','Result'],
+    rows:[['MR-311','Rebar Ø25 (t)','1,240','980','180','Approved'],['MR-312','Concrete C40 (m³)','18,500','16,900','2,100','Reduce to 1,600: exceeds BOQ'],['MR-313','Fender units (no.)','24','12','12','Approved'],['MR-314','Cable 4C×240 (m)','6,200','0','6,800','Variation reference required']],
+    num:[2,3,4], status:5 },
+];
+function statusPill(t) { return /^(Agreed|Matched|Accepted|Approved)/.test(t) ? 'p-good' : /^(On hold|Reduce|Variation)/.test(t) ? 'p-warn' : 'p-bad'; }
+$('#samples').innerHTML = samples.map(s => {
+  tables[s.id] = [s.head, ...s.rows];
+  const th = s.head.map((h,k)=>`<th class="${s.num.includes(k)?'n':''}">${h}</th>`).join('');
+  const tr = s.rows.map(r => `<tr>${r.map((c,k) => {
+    if (k===s.status) return `<td><span class="pill ${statusPill(c)}">${c}</span></td>`;
+    if (k===s.score) { const v=+c; return `<td class="n"><span class="pill ${v>=15?'p-bad':v>=9?'p-warn':'p-good'}">${c}</span></td>`; }
+    return `<td class="${s.num.includes(k)?'n':''}">${c}</td>`; }).join('')}</tr>`).join('');
+  return `<div class="card"><div class="sample-head"><div><div class="tag">${s.tag}</div><h3>${s.title}</h3><div class="cap">${s.cap}</div></div><button class="copy" data-copy="${s.id}">Copy as CSV</button></div><div class="tbl"><table>${'<tr>'+th+'</tr>'+tr}</table></div><div class="foot">Extract of ${s.rows.length} rows · fictional data</div></div>`;
+}).join('');
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 4000); }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-copy]'); if (!b) return;
+  const csv = tables[b.dataset.copy].map(r => r.map(c => /[",\n]/.test(c) ? `"${String(c).replace(/"/g,'""')}"` : c).join(',')).join('\n');
+  try { await navigator.clipboard.writeText(csv); toast('Copied. Paste it into Excel.'); }
+  catch { toast('Copy was blocked by the browser.'); }
+});
+function route() {
+  const v = ['video','system','samples','about'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'video';
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-'+v));
+  document.querySelectorAll('nav.tabs a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+}
+addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>
